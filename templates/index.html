@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseCare | Stroke Risk Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #09131e;
+            color: #edf5f7;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            border-bottom: 1px solid #1c303d;
+            background: #0c1925;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #38d6bd;
+        }
+
+        .brand small {
+            display: block;
+            color: #78909c;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .status {
+            color: #5fe0c7;
+            font-size: 12px;
+            border: 1px solid #24564f;
+            background: #102c2b;
+            padding: 9px 15px;
+            border-radius: 30px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #42ddc3;
+            background: #12332f;
+            border: 1px solid #245b50;
+            border-radius: 30px;
+            padding: 7px 15px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            color: #42d9bf;
+        }
+
+        .hero p {
+            color: #8498a5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .main {
+            width: 90%;
+            max-width: 1050px;
+            margin: 0 auto 60px;
+        }
+
+        .form-card {
+            background: #101f2c;
+            border: 1px solid #243947;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            background: #163b38;
+            color: #47ddc2;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: #718895;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 38px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a8bac3;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0a1722;
+            color: #e9f2f4;
+            border: 1px solid #29404e;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #3dd9bd;
+            box-shadow: 0 0 0 3px rgba(61,217,189,0.08);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .submit-area {
+            border-top: 1px solid #263a46;
+            padding-top: 25px;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 16px;
+            background: linear-gradient(100deg, #29bfa9, #42dfc0);
+            color: #08221f;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(51,211,184,0.2);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            background: #132d30;
+            border: 1px solid #28655a;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #48dfc2;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .result p {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: #627987;
+            font-size: 11px;
+            line-height: 1.8;
+            padding: 25px;
+        }
+
+        @media(max-width: 750px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .status {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        Pulse<span>Care.</span>
+        <small>HEALTH ANALYTICS</small>
+    </div>
+
+    <div class="status">
+        ● ML MODEL ACTIVE
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="tag">INTELLIGENT HEALTH MONITORING</div>
+
+    <h1>Understand Your <span>Health.</span></h1>
+
+    <p>
+        Enter your health information below to generate a
+        machine learning model prediction.
+    </p>
+</header>
+
+<main class="main">
+
+<form action="/predict" method="POST">
+
+    <div class="form-card">
+
+        <!-- PERSONAL DETAILS -->
+
+        <div class="section-heading">
+            <div class="section-number">01</div>
+            <div>
+                <h2>Personal Information</h2>
+                <p>Basic demographic information</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>GENDER</label>
+                <select name="Gender" required>
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>AGE</label>
+                <input type="number" name="age"
+                       value="47" min="1" max="120" required>
+            </div>
+
+            <div class="field">
+                <label>EDUCATION</label>
+                <select name="education" required>
+                    <option value="Uneducated">Uneducated</option>
+                    <option value="PrimarySchool" selected>Primary School</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="PostGraduate">Post Graduate</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- LIFESTYLE -->
+
+        <div class="section-heading">
+            <div class="section-number">02</div>
+            <div>
+                <h2>Lifestyle & Habits</h2>
+                <p>Smoking habits and daily lifestyle indicators</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>CURRENT SMOKER</label>
+                <select name="currentSmoker" required>
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>CIGARETTES PER DAY</label>
+                <input type="number" name="cigsPerDay"
+                       value="0" min="0" required>
+            </div>
+
+            <div class="field">
+                <label>BLOOD PRESSURE MEDICATION</label>
+                <select name="BPMeds" required>
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- MEDICAL HISTORY -->
+
+        <div class="section-heading">
+            <div class="section-number">03</div>
+            <div>
+                <h2>Medical History</h2>
+                <p>Existing medical conditions</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>PREVALENT STROKE</label>
+                <select name="prevalentStroke" required>
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>HYPERTENSION</label>
+                <select name="prevalentHyp" required>
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>DIABETES</label>
+                <select name="diabetes" required>
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- HEALTH MEASUREMENTS -->
+
+        <div class="section-heading">
+            <div class="section-number">04</div>
+            <div>
+                <h2>Health Measurements</h2>
+                <p>Clinical and physical measurements</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>TOTAL CHOLESTEROL (mg/dL)</label>
+                <input type="number" step="any" name="totChol"
+                       value="223" required>
+            </div>
+
+            <div class="field">
+                <label>SYSTOLIC BP (mmHg)</label>
+                <input type="number" step="any" name="sysBP"
+                       value="120" required>
+            </div>
+
+            <div class="field">
+                <label>DIASTOLIC BP (mmHg)</label>
+                <input type="number" step="any" name="diaBP"
+                       value="74" required>
+            </div>
+
+            <div class="field">
+                <label>BMI</label>
+                <input type="number" step="any" name="BMI"
+                       value="20.27" required>
+            </div>
+
+            <div class="field">
+                <label>HEART RATE (BPM)</label>
+                <input type="number" step="any" name="heartRate"
+                       value="80" required>
+            </div>
+
+            <div class="field">
+                <label>GLUCOSE (mg/dL)</label>
+                <input type="number" step="any" name="glucose"
+                       value="76" required>
+            </div>
+
+        </div>
+
+        <div class="submit-area">
+            <button type="submit">
+                Generate Prediction &nbsp; →
+            </button>
+        </div>
+
+        {% if prediction is defined %}
+        <div class="result">
+            <h3>PREDICTION RESULT</h3>
+            <p>{{ prediction }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</form>
+
+</main>
+
+<footer class="footer">
+    PulseCare · Machine Learning Health Analytics Project<br>
+    Educational use only. Not intended for medical diagnosis.
+</footer>
+
+</body>
+</html>
